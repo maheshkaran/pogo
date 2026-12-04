@@ -221,3 +221,9 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# PoGO
+*.py[cod]
+.venv/
+.DS_Store
+bench_output/

@@ -1,0 +1,52 @@
+[build-system]
+requires = ["hatchling>=1.18"]
+build-backend = "hatchling.build"
+
+[project]
+name = "pogo-posetal"
+dynamic = ["version"]
+description = "PoGO: exact, vectorised posetal optimization and posetal games (priority-poset preferences over multiple metrics)"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Karan Mahesh" }]
+keywords = ["posetal games", "partial order", "multi-objective optimization", "lexicographic", "nash equilibrium", "game theory", "pareto"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Science/Research",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Topic :: Scientific/Engineering :: Mathematics",
+    "Typing :: Typed",
+]
+dependencies = ["numpy>=1.23"]
+
+[project.optional-dependencies]
+dev = ["pytest>=7", "ruff>=0.5"]
+
+[tool.hatch.version]
+path = "src/pogo/__init__.py"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/pogo"]
+
+[tool.hatch.build.targets.sdist]
+include = ["src/pogo", "tests", "examples", "README.md", "CHANGELOG.md", "LICENSE", "pyproject.toml"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+markers = ["slow: large-n tests (seconds each)"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "W"]
+ignore = ["B905"]  # zip(strict=) everywhere is noise here
+
+[tool.ruff.format]
+quote-style = "double"
