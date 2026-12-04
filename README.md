@@ -149,10 +149,6 @@ uv venv && uv pip install -e '.[dev]'
 .venv/bin/python examples/benchmark.py --quick
 ```
 
-`tools/crosscheck_original.py` checks that the package's results exactly match the
-single-file solver it was migrated from. It is a maintainer tool and is not shipped in
-the wheel.
-
 ## License
 
 MIT © Karan Mahesh
